@@ -31,18 +31,6 @@ export default function AboutPage() {
           </p>
 
           <h2 className="font-barlow text-3xl font-extrabold italic text-[#1A1A1A] mt-10 mb-4">
-            The Documentary Series
-          </h2>
-
-          <p className="font-serif-body text-lg text-[#1A1A1A] leading-[1.8]">
-            Alongside the written publication, The Comedy Tribune produces a YouTube documentary series under Macaw Studios. Each episode is 10–15 minutes. Each one focuses on a figure or moment that shaped the trajectory of comedy. No fluff. Just the story and why it matters.
-          </p>
-
-          <p className="font-serif-body text-lg text-[#1A1A1A] leading-[1.8]">
-            Our first episode — <strong>EP01: John Candy — &ldquo;The Man Who Couldn&apos;t Say No&rdquo;</strong> — is currently in production. It tells the story of one of the most beloved comedic performers of his generation and the system that made him: Second City Toronto, SCTV, and the relentless pace that defined his career and shortened his life.
-          </p>
-
-          <h2 className="font-barlow text-3xl font-extrabold italic text-[#1A1A1A] mt-10 mb-4">
             Who Contributes
           </h2>
 

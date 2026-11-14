@@ -1,16 +1,14 @@
-import { getFeaturedArticle, getRecentArticles, getAllPublishedDocs } from '@/lib/db'
+import { getFeaturedArticle, getRecentArticles } from '@/lib/db'
 import HeroSection from '@/components/HeroSection'
 import { ArticleCardLarge, ArticleListItem } from '@/components/ArticleCard'
-import DocCard from '@/components/DocCard'
 import NewsletterSignup from '@/components/NewsletterSignup'
 
 export const revalidate = 60
 
 export default async function HomePage() {
-  const [featured, recent, docs] = await Promise.all([
+  const [featured, recent] = await Promise.all([
     getFeaturedArticle(),
     getRecentArticles(10),
-    getAllPublishedDocs(),
   ])
 
   // Filter out the featured article from recent list
@@ -47,22 +45,6 @@ export default async function HomePage() {
             {feedArticles.map(article => (
               <ArticleListItem key={article.id} article={article} />
             ))}
-          </div>
-        </section>
-      )}
-
-      {/* DOCS STRIP */}
-      {docs.length > 0 && (
-        <section style={{ backgroundColor: '#2D2D2D' }} className="py-14">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-barlow text-xs font-bold uppercase tracking-widest text-gray-500 mb-6 pb-2 border-b border-gray-700">
-              The Comedy Tribune Docs
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {docs.slice(0, 3).map(doc => (
-                <DocCard key={doc.id} doc={doc} />
-              ))}
-            </div>
           </div>
         </section>
       )}

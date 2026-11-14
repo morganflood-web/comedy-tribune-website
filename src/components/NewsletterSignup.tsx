@@ -45,7 +45,7 @@ export default function NewsletterSignup({ dark = false }: NewsletterSignupProps
         The Comedy Tribune Newsletter
       </h3>
       <p className={`font-inter text-sm mb-4 ${mutedColor}`}>
-        Comedy history, industry analysis, and documentary updates — in your inbox.
+        Comedy history and industry analysis — in your inbox.
       </p>
       {status === 'success' ? (
         <p className="text-[#5B9BD5] font-inter text-sm font-medium">{message}</p>

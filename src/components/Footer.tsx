@@ -4,7 +4,6 @@ import NewsletterSignup from './NewsletterSignup'
 
 const navLinks = [
   { href: '/articles', label: 'Articles' },
-  { href: '/docs', label: 'Docs' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]
