@@ -69,6 +69,13 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         hr: () => (
           <hr className="my-10 border-[#E5E5E5]" />
         ),
+        img: ({ src, alt }) => (
+          <img
+            src={src}
+            alt={alt || ''}
+            className="w-full h-auto my-8"
+          />
+        ),
       }}
     >
       {content}
