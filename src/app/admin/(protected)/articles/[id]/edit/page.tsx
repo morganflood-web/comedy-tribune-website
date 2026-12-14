@@ -150,6 +150,18 @@ export default async function EditArticlePage({ params }: EditArticlePageProps) 
             />
           </div>
 
+          <div>
+            <label className="block font-inter text-xs font-semibold uppercase tracking-wider text-[#666666] mb-1.5">
+              Publish date
+            </label>
+            <input
+              name="publish_date"
+              type="date"
+              defaultValue={article.publish_date ? article.publish_date.slice(0, 10) : ''}
+              className="w-full max-w-xs px-3 py-2 border border-[#E5E5E5] rounded font-inter text-sm focus:outline-none focus:ring-2 focus:ring-[#5B9BD5]"
+            />
+          </div>
+
           {/* Toggles */}
           <div className="flex items-center gap-6">
             <label className="flex items-center gap-2 cursor-pointer">
