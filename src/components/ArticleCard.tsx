@@ -14,7 +14,7 @@ interface ArticleCardLargeProps {
 export function ArticleCardLarge({ article }: ArticleCardLargeProps) {
   return (
     <Link href={`/articles/${article.slug}`} className="group block">
-      <div className="relative w-full aspect-video rounded overflow-hidden mb-3">
+      <div className="relative w-full aspect-square rounded overflow-hidden mb-3">
         {article.thumbnail ? (
           <Image
             src={article.thumbnail}
@@ -28,9 +28,6 @@ export function ArticleCardLarge({ article }: ArticleCardLargeProps) {
         )}
       </div>
       <div>
-        <span className="inline-block font-inter text-xs font-medium tracking-widest uppercase text-[#5B9BD5] mb-2">
-          {article.category}
-        </span>
         <h3 className="font-barlow text-2xl font-extrabold italic text-[#1A1A1A] group-hover:text-[#5B9BD5] transition-colors leading-tight mb-2">
           {article.title}
         </h3>
@@ -64,14 +61,14 @@ export function ArticleListItem({ article }: ArticleListItemProps) {
       className="group flex gap-4 py-4 border-b border-[#E5E5E5] last:border-b-0 hover:opacity-80 transition-opacity"
     >
       {/* Thumbnail */}
-      <div className="relative flex-shrink-0 w-40 h-24 rounded overflow-hidden">
+      <div className="relative flex-shrink-0 w-28 h-28 sm:w-32 sm:h-32 rounded overflow-hidden">
         {article.thumbnail ? (
           <Image
             src={article.thumbnail}
             alt={article.title}
             fill
             className="object-cover object-top"
-            sizes="160px"
+            sizes="128px"
           />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-[#2D2D2D] to-[#5B9BD5]" />
@@ -79,9 +76,6 @@ export function ArticleListItem({ article }: ArticleListItemProps) {
       </div>
       {/* Text */}
       <div className="flex-1 min-w-0">
-        <span className="inline-block font-inter text-xs font-medium tracking-widest uppercase text-[#5B9BD5] mb-1">
-          {article.category}
-        </span>
         <h3 className="font-barlow text-xl font-extrabold italic text-[#1A1A1A] group-hover:text-[#5B9BD5] transition-colors leading-tight mb-1 line-clamp-2">
           {article.title}
         </h3>

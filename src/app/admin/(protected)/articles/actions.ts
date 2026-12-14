@@ -40,6 +40,7 @@ export async function updateArticle(formData: FormData) {
   const body = formData.get('body') as string
   const published = formData.get('published') === 'on'
   const featured = formData.get('featured') === 'on'
+  const publish_date = ((formData.get('publish_date') as string) || '').trim()
 
   await sql`
     UPDATE articles
@@ -47,7 +48,8 @@ export async function updateArticle(formData: FormData) {
         author_bio = ${author_bio || null}, author_headshot = ${author_headshot || null},
         category = ${category}, thumbnail = ${thumbnail || null},
         excerpt = ${excerpt || null}, body = ${body || null},
-        published = ${published}, featured = ${featured}
+        published = ${published}, featured = ${featured},
+        publish_date = COALESCE(NULLIF(${publish_date}, '')::timestamptz, publish_date)
     WHERE id = ${id}
   `
 

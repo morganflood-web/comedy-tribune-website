@@ -52,9 +52,6 @@ export default function HeroSection({ article }: HeroSectionProps) {
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 w-full">
-        <span className="inline-block font-inter text-xs font-medium tracking-widest uppercase text-[#5B9BD5] mb-3">
-          {article.category}
-        </span>
         <h1 className="font-barlow text-5xl sm:text-6xl lg:text-7xl font-extrabold italic text-white leading-tight max-w-4xl mb-4">
           {article.title}
         </h1>
