@@ -16,7 +16,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
 
   const articles =
     activeCategory === 'All'
-      ? await getRecentArticles(50)
+      ? await getRecentArticles(200)
       : await getArticlesByCategory(activeCategory)
 
   return (

@@ -39,7 +39,7 @@ export default function HeroSection({ article }: HeroSectionProps) {
           src={article.thumbnail}
           alt={article.title}
           fill
-          className="object-cover"
+          className="object-cover object-top"
           priority
           sizes="100vw"
         />

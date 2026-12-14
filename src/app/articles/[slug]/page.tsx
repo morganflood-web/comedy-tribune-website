@@ -39,12 +39,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     <div style={{ backgroundColor: '#FFFFFF' }} className="min-h-screen pt-16 sm:pt-20">
       {/* Full-width hero image */}
       {article.thumbnail && (
-        <div className="relative w-full h-[50vh] min-h-[300px] max-h-[520px]">
+        <div className="relative w-full h-[70vh] min-h-[420px] max-h-[800px]">
           <Image
             src={article.thumbnail}
             alt={article.title}
             fill
-            className="object-cover"
+            className="object-cover object-top"
             priority
             sizes="100vw"
           />
@@ -77,7 +77,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 src={article.author_headshot}
                 alt={article.author_name}
                 fill
-                className="object-cover"
+                className="object-cover object-top"
                 sizes="40px"
               />
             </div>
@@ -113,7 +113,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 src={article.author_headshot}
                 alt={article.author_name}
                 fill
-                className="object-cover"
+                className="object-cover object-top"
                 sizes="64px"
               />
             </div>
