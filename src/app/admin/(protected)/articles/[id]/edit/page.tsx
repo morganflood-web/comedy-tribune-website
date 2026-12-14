@@ -4,6 +4,13 @@ import { updateArticle } from '../../actions'
 
 const CATEGORIES = ['Opinion', 'Industry', 'Interviews', 'Behind the Series', 'Docs']
 
+function toDateInput(value: string | Date | null | undefined): string {
+  if (!value) return ''
+  const iso = value instanceof Date ? value.toISOString() : String(value)
+  const match = iso.match(/^(\d{4}-\d{2}-\d{2})/)
+  return match ? match[1] : ''
+}
+
 interface EditArticlePageProps {
   params: Promise<{ id: string }>
 }
@@ -157,7 +164,7 @@ export default async function EditArticlePage({ params }: EditArticlePageProps) 
             <input
               name="publish_date"
               type="date"
-              defaultValue={article.publish_date ? article.publish_date.slice(0, 10) : ''}
+              defaultValue={toDateInput(article.publish_date)}
               className="w-full max-w-xs px-3 py-2 border border-[#E5E5E5] rounded font-inter text-sm focus:outline-none focus:ring-2 focus:ring-[#5B9BD5]"
             />
           </div>
