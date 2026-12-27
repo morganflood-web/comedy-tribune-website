@@ -71,16 +71,16 @@ export default function HeroSection({ article, variant = 'home' }: HeroSectionPr
 
   const photo =
     variant === 'article' ? (
-      <div className="flex items-center justify-center p-6 sm:p-8 lg:p-10 h-full">
-        <div className="relative w-[70%] aspect-square">
+      <div className="flex items-center justify-center p-3 sm:p-4 h-full">
+        <div className="relative w-[90%] aspect-square border border-[#E5E5E5]">
           {article.thumbnail ? (
             <Image
               src={article.thumbnail}
               alt={article.title}
               fill
-              className="object-contain"
+              className="object-cover object-top"
               priority
-              sizes="(max-width: 768px) 70vw, 35vw"
+              sizes="(max-width: 768px) 90vw, 45vw"
             />
           ) : (
             <div className="absolute inset-0 bg-[#F8F8F8]" />
