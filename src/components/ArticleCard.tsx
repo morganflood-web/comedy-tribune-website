@@ -52,9 +52,11 @@ export function ArticleCardLarge({ article }: ArticleCardLargeProps) {
 
 interface ArticleCardGridProps {
   article: Article
+  tone?: 'light' | 'dark'
 }
 
-export function ArticleCardGrid({ article }: ArticleCardGridProps) {
+export function ArticleCardGrid({ article, tone = 'light' }: ArticleCardGridProps) {
+  const dark = tone === 'dark'
   return (
     <Link href={`/articles/${article.slug}`} className="group block">
       <div className="relative w-full aspect-square overflow-hidden mb-3">
@@ -73,11 +75,15 @@ export function ArticleCardGrid({ article }: ArticleCardGridProps) {
       <p className="font-inter text-[11px] font-medium tracking-[0.18em] uppercase text-[#5B9BD5] mb-1">
         {article.author_name}
       </p>
-      <h3 className="font-barlow text-xl font-extrabold italic text-[#1A1A1A] group-hover:text-[#5B9BD5] transition-colors leading-tight mb-2">
+      <h3
+        className={`font-barlow text-xl font-extrabold italic group-hover:text-[#5B9BD5] transition-colors leading-tight mb-2 ${
+          dark ? 'text-white' : 'text-[#1A1A1A]'
+        }`}
+      >
         {article.title}
       </h3>
       {article.excerpt && (
-        <p className="font-inter text-sm text-[#666666] line-clamp-2">
+        <p className={`font-inter text-sm line-clamp-2 ${dark ? 'text-gray-400' : 'text-[#666666]'}`}>
           {article.excerpt}
         </p>
       )}
