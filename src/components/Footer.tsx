@@ -27,12 +27,14 @@ export default function Footer() {
           <SurveySignup dark />
         </div>
 
-        <div className="border-t border-gray-700 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="font-inter text-xs text-gray-500">
+        <div className="border-t border-gray-700 mt-12 pt-6 grid grid-cols-1 md:grid-cols-3 items-center gap-4">
+          <p className="font-inter text-xs text-gray-500 text-center md:text-left">
             © {new Date().getFullYear()} The Comedy Tribune / Macaw Studios. All rights reserved.
           </p>
-          <SocialLinks variant="footer" />
-          <nav className="flex items-center gap-4">
+          <div className="flex justify-center">
+            <SocialLinks variant="footer" />
+          </div>
+          <nav className="flex items-center justify-center md:justify-end gap-4">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
