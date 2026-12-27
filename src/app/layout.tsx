@@ -32,6 +32,18 @@ export const metadata: Metadata = {
   description: 'Serious coverage of comedy history, the business of comedy, and the legends who built the art form.',
   icons: {
     icon: '/favicon.png',
+    apple: '/apple-touch-icon.png',
+  },
+  openGraph: {
+    title: 'The Comedy Tribune',
+    description: 'Serious coverage of comedy history, the business of comedy, and the legends who built the art form.',
+    siteName: 'The Comedy Tribune',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'The Comedy Tribune',
+    description: 'Serious coverage of comedy history, the business of comedy, and the legends who built the art form.',
   },
 }
 

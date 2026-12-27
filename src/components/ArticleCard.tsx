@@ -53,13 +53,14 @@ export function ArticleCardLarge({ article }: ArticleCardLargeProps) {
 interface ArticleCardGridProps {
   article: Article
   tone?: 'light' | 'dark'
+  shrinkThumb?: boolean
 }
 
-export function ArticleCardGrid({ article, tone = 'light' }: ArticleCardGridProps) {
+export function ArticleCardGrid({ article, tone = 'light', shrinkThumb = false }: ArticleCardGridProps) {
   const dark = tone === 'dark'
   return (
     <Link href={`/articles/${article.slug}`} className="group block">
-      <div className="relative w-full aspect-square overflow-hidden mb-3">
+      <div className={`relative aspect-square overflow-hidden mb-3 ${shrinkThumb ? 'w-[80%]' : 'w-full'}`}>
         {article.thumbnail ? (
           <Image
             src={article.thumbnail}

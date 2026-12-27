@@ -31,7 +31,7 @@ export default function HeroSection({ article, variant = 'home' }: HeroSectionPr
   }
 
   const text = (
-    <div className="flex flex-col justify-center px-4 sm:px-8 lg:px-12 py-10 lg:py-14 min-h-[280px]">
+    <div className={`flex flex-col justify-center px-4 sm:px-8 lg:px-12 py-10 lg:py-14 min-h-[280px] ${variant === 'home' ? 'order-2 md:order-1' : ''}`}>
       <p className="font-inter text-xs font-medium tracking-[0.22em] uppercase text-[#5B9BD5] mb-4">
         {variant === 'home' ? 'Featured' : article.author_name}
       </p>
@@ -115,7 +115,7 @@ export default function HeroSection({ article, variant = 'home' }: HeroSectionPr
         ) : (
           <>
             {text}
-            <div className="md:border-l border-[#E5E5E5]">{photo}</div>
+            <div className="order-1 md:order-2 md:border-l border-[#E5E5E5]">{photo}</div>
           </>
         )}
       </div>
