@@ -26,16 +26,24 @@ export async function createArticle(formData: FormData) {
   await sql`
     INSERT INTO articles (
       title, slug, author_name, author_bio, author_headshot,
-      author_url, author_facebook, author_instagram, author_tiktok, author_x, author_youtube,
       category, thumbnail, excerpt, body, published, featured
     )
     VALUES (
       ${title}, ${slug}, ${author_name}, ${author_bio || null}, ${author_headshot || null},
-      ${author_url || null}, ${author_facebook || null}, ${author_instagram || null},
-      ${author_tiktok || null}, ${author_x || null}, ${author_youtube || null},
       ${category}, ${thumbnail || null}, ${excerpt || null}, ${body || null}, ${published}, ${featured}
     )
   `
+  try {
+    await sql`
+      UPDATE articles
+      SET author_url = ${author_url || null}, author_facebook = ${author_facebook || null},
+          author_instagram = ${author_instagram || null}, author_tiktok = ${author_tiktok || null},
+          author_x = ${author_x || null}, author_youtube = ${author_youtube || null}
+      WHERE slug = ${slug}
+    `
+  } catch {
+    // author social columns may not exist until migrate.sh is run
+  }
 
   revalidatePath('/')
   revalidatePath('/articles')
@@ -67,15 +75,23 @@ export async function updateArticle(formData: FormData) {
     UPDATE articles
     SET title = ${title}, slug = ${slug}, author_name = ${author_name},
         author_bio = ${author_bio || null}, author_headshot = ${author_headshot || null},
-        author_url = ${author_url || null}, author_facebook = ${author_facebook || null},
-        author_instagram = ${author_instagram || null}, author_tiktok = ${author_tiktok || null},
-        author_x = ${author_x || null}, author_youtube = ${author_youtube || null},
         category = ${category}, thumbnail = ${thumbnail || null},
         excerpt = ${excerpt || null}, body = ${body || null},
         published = ${published}, featured = ${featured},
         publish_date = COALESCE(NULLIF(${publish_date}, '')::timestamptz, publish_date)
     WHERE id = ${id}
   `
+  try {
+    await sql`
+      UPDATE articles
+      SET author_url = ${author_url || null}, author_facebook = ${author_facebook || null},
+          author_instagram = ${author_instagram || null}, author_tiktok = ${author_tiktok || null},
+          author_x = ${author_x || null}, author_youtube = ${author_youtube || null}
+      WHERE id = ${id}
+    `
+  } catch {
+    // author social columns may not exist until migrate.sh is run
+  }
 
   revalidatePath('/')
   revalidatePath('/articles')
