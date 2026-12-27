@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import NewsletterSignup from './NewsletterSignup'
 import SurveySignup from './SurveySignup'
+import SocialLinks from './SocialLinks'
 
 const navLinks = [
   { href: '/articles', label: 'Articles' },
@@ -26,10 +27,11 @@ export default function Footer() {
           <SurveySignup dark />
         </div>
 
-        <div className="border-t border-gray-700 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <div className="border-t border-gray-700 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="font-inter text-xs text-gray-500">
             © {new Date().getFullYear()} The Comedy Tribune / Macaw Studios. All rights reserved.
           </p>
+          <SocialLinks variant="footer" />
           <nav className="flex items-center gap-4">
             {navLinks.map((link) => (
               <Link

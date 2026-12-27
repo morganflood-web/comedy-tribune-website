@@ -4,6 +4,7 @@ import { useState, useEffect, FormEvent } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import SocialLinks from './SocialLinks'
 
 const navLinks = [
   { href: '/articles', label: 'Articles' },
@@ -33,6 +34,21 @@ export default function Header() {
     router.push(`/search?q=${encodeURIComponent(q)}`)
   }
 
+  const searchInput = (id: string, className: string) => (
+    <form onSubmit={onSearch} className={className}>
+      <label htmlFor={id} className="sr-only">Search</label>
+      <input
+        id={id}
+        type="search"
+        name="q"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search"
+        className="w-full px-3 py-1.5 border border-[#E5E5E5] font-inter text-sm text-[#1A1A1A] placeholder-[#999999] focus:outline-none focus:ring-1 focus:ring-[#5B9BD5]"
+      />
+    </form>
+  )
+
   return (
     <header className="sticky top-0 z-50 bg-white" style={{ borderBottom: '1px solid #E5E5E5' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -51,19 +67,6 @@ export default function Header() {
               priority
             />
           </Link>
-
-          <form onSubmit={onSearch} className="hidden md:flex items-center flex-1 max-w-xs ml-auto mr-2">
-            <label htmlFor="site-search" className="sr-only">Search</label>
-            <input
-              id="site-search"
-              type="search"
-              name="q"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search"
-              className="w-full px-3 py-1.5 border border-[#E5E5E5] font-inter text-sm text-[#1A1A1A] placeholder-[#999999] focus:outline-none focus:ring-1 focus:ring-[#5B9BD5]"
-            />
-          </form>
 
           <button
             className="md:hidden flex flex-col gap-1.5 p-2"
@@ -88,33 +91,26 @@ export default function Header() {
           </button>
         </div>
 
-        <nav className="hidden md:flex items-center justify-center gap-10 border-t border-[#E5E5E5] py-3">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="font-inter text-xs font-medium tracking-[0.22em] uppercase text-[#1A1A1A] hover:text-[#5B9BD5] transition-colors duration-200"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="hidden md:flex items-center gap-6 border-t border-[#E5E5E5] py-3">
+          <nav className="flex items-center gap-10">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="font-inter text-xs font-medium tracking-[0.22em] uppercase text-[#1A1A1A] hover:text-[#5B9BD5] transition-colors duration-200"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          {searchInput('site-search', 'ml-auto w-44 lg:w-56')}
+          <SocialLinks variant="header" />
+        </div>
 
         {menuOpen && (
           <div className="md:hidden border-t border-gray-200 py-4">
-            <form onSubmit={onSearch} className="px-2 mb-4">
-              <label htmlFor="site-search-mobile" className="sr-only">Search</label>
-              <input
-                id="site-search-mobile"
-                type="search"
-                name="q"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search"
-                className="w-full px-3 py-2 border border-[#E5E5E5] font-inter text-sm text-[#1A1A1A] focus:outline-none focus:ring-1 focus:ring-[#5B9BD5]"
-              />
-            </form>
-            <nav className="flex flex-col gap-4">
+            {searchInput('site-search-mobile', 'px-2 mb-4')}
+            <nav className="flex flex-col gap-4 mb-4">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -126,6 +122,9 @@ export default function Header() {
                 </Link>
               ))}
             </nav>
+            <div className="px-2">
+              <SocialLinks variant="header" />
+            </div>
           </div>
         )}
       </div>
