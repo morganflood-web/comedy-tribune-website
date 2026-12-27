@@ -1,6 +1,7 @@
 import { getFeaturedArticle, getRecentArticles } from '@/lib/db'
 import HeroSection from '@/components/HeroSection'
-import { ArticleCardGrid, ArticleListItem } from '@/components/ArticleCard'
+import { ArticleListItem } from '@/components/ArticleCard'
+import NextUpGallery from '@/components/NextUpGallery'
 
 export const revalidate = 60
 
@@ -19,21 +20,19 @@ export default async function HomePage() {
       <HeroSection article={featured} variant="home" />
 
       {nextUpArticles.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <h2 className="font-barlow text-xs font-bold uppercase tracking-widest text-[#666666] mb-6 pb-2 border-b border-[#E5E5E5]">
-            Next Up
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {nextUpArticles.map(article => (
-              <ArticleCardGrid key={article.id} article={article} />
-            ))}
+        <section className="w-full py-14" style={{ backgroundColor: '#2D2D2D' }}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="font-barlow text-sm font-bold uppercase tracking-widest text-gray-300 mb-6 pb-2 border-b border-gray-700">
+              Next Up
+            </h2>
           </div>
+          <NextUpGallery articles={nextUpArticles} />
         </section>
       )}
 
       {feedArticles.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
-          <h2 className="font-barlow text-xs font-bold uppercase tracking-widest text-[#666666] mb-2 pb-2 border-b border-[#E5E5E5]">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-14">
+          <h2 className="font-barlow text-sm font-bold uppercase tracking-widest text-[#666666] mb-2 pb-2 border-b border-[#E5E5E5]">
             More From The Tribune
           </h2>
           <div>

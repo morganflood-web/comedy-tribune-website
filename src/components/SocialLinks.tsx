@@ -34,9 +34,9 @@ interface SocialLinksProps {
 
 export default function SocialLinks({ variant = 'header' }: SocialLinksProps) {
   const color =
-    variant === 'footer' || variant === 'header'
+    variant === 'footer'
       ? 'text-gray-400 hover:text-white'
-      : 'text-gray-400 hover:text-white'
+      : 'text-[#1A1A1A] hover:text-[#5B9BD5]'
 
   return (
     <div className="flex items-center gap-3">
