@@ -14,11 +14,12 @@ export default function Footer() {
     <footer style={{ backgroundColor: '#2D2D2D' }} className="text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <Image
-          src="/logo-footer.png"
+          src="/logo-footer-white.png"
           alt="The Comedy Tribune"
-          width={220}
-          height={146}
+          width={280}
+          height={130}
           className="object-contain mb-10"
+          unoptimized
         />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
           <NewsletterSignup dark />
