@@ -31,7 +31,10 @@ export const metadata: Metadata = {
   title: 'The Comedy Tribune',
   description: 'Serious coverage of comedy history, the business of comedy, and the legends who built the art form.',
   icons: {
-    icon: '/favicon.png',
+    icon: [
+      { url: '/icon.png', type: 'image/png', sizes: '48x48' },
+      { url: '/favicon.png', type: 'image/png', sizes: '512x512' },
+    ],
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
