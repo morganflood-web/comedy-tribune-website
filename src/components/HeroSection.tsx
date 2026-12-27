@@ -69,26 +69,44 @@ export default function HeroSection({ article, variant = 'home' }: HeroSectionPr
     </div>
   )
 
-  const photo = (
-    <div className="relative w-full aspect-square bg-[#2D2D2D]">
-      {article.thumbnail ? (
-        <Image
-          src={article.thumbnail}
-          alt={article.title}
-          fill
-          className="object-cover object-top"
-          priority
-          sizes="(max-width: 768px) 100vw, 50vw"
-        />
-      ) : (
-        <div className="absolute inset-0 bg-[#2D2D2D]" />
-      )}
-    </div>
-  )
+  const photo =
+    variant === 'article' ? (
+      <div className="flex items-center justify-center p-6 sm:p-8 lg:p-10 h-full">
+        <div className="relative w-[70%] aspect-square">
+          {article.thumbnail ? (
+            <Image
+              src={article.thumbnail}
+              alt={article.title}
+              fill
+              className="object-contain"
+              priority
+              sizes="(max-width: 768px) 70vw, 35vw"
+            />
+          ) : (
+            <div className="absolute inset-0 bg-[#F8F8F8]" />
+          )}
+        </div>
+      </div>
+    ) : (
+      <div className="relative w-full aspect-square bg-[#2D2D2D]">
+        {article.thumbnail ? (
+          <Image
+            src={article.thumbnail}
+            alt={article.title}
+            fill
+            className="object-cover object-top"
+            priority
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+        ) : (
+          <div className="absolute inset-0 bg-[#2D2D2D]" />
+        )}
+      </div>
+    )
 
   return (
     <section className="border-b border-[#E5E5E5]">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 md:items-stretch">
+      <div className={`max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 ${variant === 'article' ? 'md:items-center' : 'md:items-stretch'}`}>
         {imageLeft ? (
           <>
             <div className="md:border-r border-[#E5E5E5]">{photo}</div>
