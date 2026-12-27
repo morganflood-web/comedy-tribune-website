@@ -32,6 +32,7 @@ export const metadata: Metadata = {
   description: 'Serious coverage of comedy history, the business of comedy, and the legends who built the art form.',
   icons: {
     icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32', type: 'image/x-icon' },
       { url: '/icon.png', type: 'image/png', sizes: '48x48' },
       { url: '/favicon.png', type: 'image/png', sizes: '512x512' },
     ],
