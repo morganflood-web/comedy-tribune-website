@@ -5,20 +5,138 @@ import ReactMarkdown from 'react-markdown'
 interface MarkdownRendererProps {
   content: string
   skipSrc?: string | null
+  authorName?: string | null
 }
 
-function sameUrl(a?: string, b?: string | null) {
-  if (!a || !b) return false
-  try {
-    const left = decodeURI(a).split('?')[0].replace(/\/$/, '')
-    const right = decodeURI(b).split('?')[0].replace(/\/$/, '')
-    return left === right
-  } catch {
-    return a === b
+function fileKey(url?: string | null) {
+  if (!url) return ''
+  const noQuery = url.trim().split(/[?#]/)[0].replace(/\/+$/, '')
+  let seg = noQuery.substring(noQuery.lastIndexOf('/') + 1)
+  for (let i = 0; i < 3; i++) {
+    try {
+      const decoded = decodeURIComponent(seg)
+      if (decoded === seg) break
+      seg = decoded
+    } catch {
+      break
+    }
   }
+  return seg.replace(/\+/g, ' ').trim().toLowerCase()
 }
 
-export default function MarkdownRenderer({ content, skipSrc }: MarkdownRendererProps) {
+function sameImageFile(a?: string | null, b?: string | null) {
+  const left = fileKey(a)
+  const right = fileKey(b)
+  return Boolean(left && right && left === right)
+}
+
+function imageSrc(line: string) {
+  const match = line.trim().match(/^!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)$/)
+  return match?.[1] ?? null
+}
+
+function visibleText(line: string) {
+  return line
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
+    .replace(/\[([^\]]*)\]\([^)]+\)/g, '$1')
+    .replace(/[*_~`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function isBlank(line: string) {
+  return !line.trim()
+}
+
+function isStarJunk(line: string) {
+  const trimmed = line.trim()
+  if (!trimmed) return false
+  if (/^[-*+]$/.test(trimmed)) return true
+  if (/^\*+$/.test(trimmed)) return true
+  return visibleText(line) === '' && /^[-*+\s]+$/.test(trimmed)
+}
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+function isCreditLine(line: string, authorName?: string | null) {
+  const vis = visibleText(line)
+  if (!vis) return false
+  const hasHandle = /@[\w.]+/.test(vis)
+  const hasName = Boolean(authorName && vis.toLowerCase().includes(authorName.toLowerCase()))
+  const hasLink = /\[[^\]]+\]\([^)]+\)/.test(line)
+  if (!hasHandle && !hasName && !hasLink) return false
+
+  let rest = vis
+  if (authorName) {
+    rest = rest.replace(new RegExp(escapeRegExp(authorName), 'ig'), ' ')
+  }
+  rest = rest.replace(/@[\w.]+/g, ' ')
+  rest = rest.replace(/\b(instagram|facebook|twitter|tiktok|youtube|website|ig|x)\b/gi, ' ')
+  rest = rest.replace(/https?:\/\/\S+/g, ' ')
+  rest = rest.replace(/[-–—|:·•,/]/g, ' ')
+  rest = rest.replace(/\s+/g, '')
+  return rest.length === 0 && (hasHandle || hasName)
+}
+
+function isJunkLine(line: string, authorName?: string | null) {
+  return isStarJunk(line) || isCreditLine(line, authorName)
+}
+
+function nextNonBlank(lines: string[], start: number) {
+  for (let i = start; i < lines.length; i++) {
+    if (!isBlank(lines[i])) return lines[i]
+  }
+  return null
+}
+
+function cleanArticleMarkdown(content: string, skipSrc?: string | null, authorName?: string | null) {
+  const lines = content.replace(/\r\n/g, '\n').split('\n')
+  const out: string[] = []
+  let skippedHero = false
+  let i = 0
+
+  while (i < lines.length) {
+    const src = imageSrc(lines[i])
+    if (!src) {
+      out.push(lines[i])
+      i++
+      continue
+    }
+
+    const skipThis = !skippedHero && sameImageFile(src, skipSrc)
+    if (skipThis) skippedHero = true
+    else out.push(lines[i])
+    i++
+
+    while (i < lines.length) {
+      if (isBlank(lines[i])) {
+        out.push(lines[i])
+        i++
+        continue
+      }
+      if (isJunkLine(lines[i], authorName)) {
+        i++
+        continue
+      }
+
+      const following = nextNonBlank(lines, i + 1)
+      if (following && isJunkLine(following, authorName)) {
+        out.push(lines[i])
+        i++
+        continue
+      }
+      break
+    }
+  }
+
+  return out.join('\n')
+}
+
+export default function MarkdownRenderer({ content, skipSrc, authorName }: MarkdownRendererProps) {
+  const cleaned = cleanArticleMarkdown(content, skipSrc, authorName)
+
   return (
     <ReactMarkdown
       components={{
@@ -83,7 +201,6 @@ export default function MarkdownRenderer({ content, skipSrc }: MarkdownRendererP
         ),
         img: ({ src, alt }) => {
           const href = typeof src === 'string' ? src : undefined
-          if (sameUrl(href, skipSrc)) return null
           return (
             <img
               src={href}
@@ -94,7 +211,7 @@ export default function MarkdownRenderer({ content, skipSrc }: MarkdownRendererP
         },
       }}
     >
-      {content}
+      {cleaned}
     </ReactMarkdown>
   )
 }

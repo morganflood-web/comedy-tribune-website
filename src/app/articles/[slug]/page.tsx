@@ -37,13 +37,17 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <div className="max-w-[720px] mx-auto px-4 sm:px-6 py-10">
         {article.body && (
           <div className="mb-10">
-            <MarkdownRenderer content={article.body} skipSrc={article.thumbnail} />
+            <MarkdownRenderer
+              content={article.body}
+              skipSrc={article.thumbnail}
+              authorName={article.author_name}
+            />
           </div>
         )}
 
-        <ShareBox title={article.title} slug={article.slug} />
-
         <AuthorCard article={article} />
+
+        <ShareBox title={article.title} slug={article.slug} />
 
         <div className="mb-14 py-8 border-t border-b border-[#E5E5E5] text-center">
           <p className="font-inter text-sm text-[#666666] italic">
