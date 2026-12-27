@@ -4,9 +4,21 @@ import ReactMarkdown from 'react-markdown'
 
 interface MarkdownRendererProps {
   content: string
+  skipSrc?: string | null
 }
 
-export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
+function sameUrl(a?: string, b?: string | null) {
+  if (!a || !b) return false
+  try {
+    const left = decodeURI(a).split('?')[0].replace(/\/$/, '')
+    const right = decodeURI(b).split('?')[0].replace(/\/$/, '')
+    return left === right
+  } catch {
+    return a === b
+  }
+}
+
+export default function MarkdownRenderer({ content, skipSrc }: MarkdownRendererProps) {
   return (
     <ReactMarkdown
       components={{
@@ -69,13 +81,17 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         hr: () => (
           <hr className="my-10 border-[#E5E5E5]" />
         ),
-        img: ({ src, alt }) => (
-          <img
-            src={src}
-            alt={alt || ''}
-            className="w-full h-auto my-8"
-          />
-        ),
+        img: ({ src, alt }) => {
+          const href = typeof src === 'string' ? src : undefined
+          if (sameUrl(href, skipSrc)) return null
+          return (
+            <img
+              src={href}
+              alt={alt || ''}
+              className="w-full h-auto my-8"
+            />
+          )
+        },
       }}
     >
       {content}

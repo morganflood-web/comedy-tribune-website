@@ -15,7 +15,7 @@ const barlowCondensed = Barlow_Condensed({
 
 const sourceSerif4 = Source_Serif_4({
   subsets: ['latin'],
-  weight: ['400', '600'],
+  weight: ['400', '600', '700'],
   variable: '--font-source-serif',
   display: 'swap',
 })

@@ -80,6 +80,34 @@ export default function NewArticlePage() {
             />
           </div>
 
+          <div>
+            <p className="font-inter text-xs font-semibold uppercase tracking-wider text-[#666666] mb-2">
+              Author links
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {([
+                ['author_url', 'Website'],
+                ['author_facebook', 'Facebook'],
+                ['author_instagram', 'Instagram'],
+                ['author_tiktok', 'TikTok'],
+                ['author_x', 'X'],
+                ['author_youtube', 'YouTube'],
+              ] as const).map(([name, label]) => (
+                <div key={name}>
+                  <label className="block font-inter text-xs font-semibold uppercase tracking-wider text-[#666666] mb-1.5">
+                    {label}
+                  </label>
+                  <input
+                    name={name}
+                    type="url"
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded font-inter text-sm focus:outline-none focus:ring-2 focus:ring-[#5B9BD5]"
+                    placeholder="https://..."
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Category + Thumbnail */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>

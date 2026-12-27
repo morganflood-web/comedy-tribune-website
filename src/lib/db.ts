@@ -7,6 +7,12 @@ export interface Article {
   author_name: string
   author_bio: string | null
   author_headshot: string | null
+  author_url?: string | null
+  author_facebook?: string | null
+  author_instagram?: string | null
+  author_tiktok?: string | null
+  author_x?: string | null
+  author_youtube?: string | null
   category: string
   thumbnail: string | null
   body: string | null
@@ -89,6 +95,28 @@ export async function getAllPublishedDocs(): Promise<Doc[]> {
       SELECT * FROM docs
       WHERE published = true
       ORDER BY created_at DESC
+    `
+    return result.rows
+  } catch {
+    return []
+  }
+}
+
+export async function getSearchArticles(query: string, limit: number = 40): Promise<Article[]> {
+  const q = query.trim()
+  if (!q) return []
+  const pattern = `%${q.replace(/\\/g, '\\\\').replace(/%/g, '\\%').replace(/_/g, '\\_')}%`
+  try {
+    const result = await sql<Article>`
+      SELECT * FROM articles
+      WHERE published = true
+        AND (
+          title ILIKE ${pattern}
+          OR excerpt ILIKE ${pattern}
+          OR author_name ILIKE ${pattern}
+        )
+      ORDER BY publish_date DESC
+      LIMIT ${limit}
     `
     return result.rows
   } catch {

@@ -1,16 +1,10 @@
+import PageHeader from '@/components/PageHeader'
+
 export default function AboutPage() {
   return (
-    <div style={{ backgroundColor: '#FFFFFF' }} className="min-h-screen pt-16 sm:pt-20">
+    <div style={{ backgroundColor: '#FFFFFF' }} className="min-h-screen">
       <div className="max-w-[720px] mx-auto px-4 sm:px-6 py-14">
-        {/* Header */}
-        <div className="mb-10">
-          <span className="font-inter text-xs font-medium tracking-widest uppercase text-[#5B9BD5] mb-3 block">
-            About
-          </span>
-          <h1 className="font-barlow text-5xl sm:text-6xl font-extrabold italic text-[#1A1A1A] leading-tight">
-            What This Is
-          </h1>
-        </div>
+        <PageHeader title="What This Is" />
 
         {/* Pull quote */}
         <blockquote
@@ -43,11 +37,8 @@ export default function AboutPage() {
         <div className="mt-14 pt-8 border-t border-[#E5E5E5]">
           <p className="font-inter text-sm text-[#666666]">
             Questions, pitches, or feedback:{' '}
-            <a
-              href="mailto:thecomedytribune@gmail.com"
-              className="text-[#5B9BD5] hover:opacity-80 transition-opacity"
-            >
-              thecomedytribune@gmail.com
+            <a href="/contact" className="text-[#5B9BD5] hover:opacity-80 transition-opacity">
+              Contact us
             </a>
           </p>
         </div>

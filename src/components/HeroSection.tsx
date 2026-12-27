@@ -9,31 +9,68 @@ function formatDate(dateStr: string): string {
 
 interface HeroSectionProps {
   article: Article | null
+  variant?: 'home' | 'article'
 }
 
-export default function HeroSection({ article }: HeroSectionProps) {
+export default function HeroSection({ article, variant = 'home' }: HeroSectionProps) {
+  const imageLeft = variant === 'article'
+
   if (!article) {
     return (
-      <section className="relative w-full h-[70vh] min-h-[500px] flex items-end" style={{ backgroundColor: '#2D2D2D' }}>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full">
-          <span className="inline-block font-inter text-xs font-medium tracking-widest uppercase text-[#5B9BD5] mb-3">
-            Featured
-          </span>
-          <h1 className="font-barlow text-5xl sm:text-7xl font-extrabold italic text-white leading-tight max-w-4xl">
+      <section className="border-b border-[#E5E5E5]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+          <p className="font-inter text-xs font-medium tracking-[0.2em] uppercase text-[#5B9BD5] mb-4">
             The Comedy Tribune
-          </h1>
-          <p className="font-inter text-lg text-gray-300 mt-4 max-w-2xl">
-            Serious coverage of comedy history, the business of comedy, and the legends who built the art form.
           </p>
+          <h1 className="font-barlow text-4xl sm:text-6xl font-extrabold italic text-[#1A1A1A] leading-[1.15] max-w-3xl">
+            Serious coverage of comedy history.
+          </h1>
         </div>
       </section>
     )
   }
 
-  return (
-    <section className="relative w-full h-[75vh] min-h-[550px] flex items-end group">
-      {/* Background image */}
+  const text = (
+    <div className="flex flex-col justify-center px-4 sm:px-8 lg:px-12 py-10 lg:py-14 min-h-[280px]">
+      <p className="font-inter text-xs font-medium tracking-[0.22em] uppercase text-[#5B9BD5] mb-4">
+        {variant === 'home' ? 'Featured' : article.author_name}
+      </p>
+      {variant === 'home' ? (
+        <h1 className="font-barlow text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold italic text-[#1A1A1A] leading-[1.12] mb-4">
+          {article.title}
+        </h1>
+      ) : (
+        <h1 className="font-barlow text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold italic text-[#1A1A1A] leading-[1.12] mb-4">
+          {article.title}
+        </h1>
+      )}
+      {article.excerpt && (
+        <p className="font-serif-body text-base sm:text-lg text-[#2D2D2D] leading-relaxed mb-6 max-w-xl">
+          {article.excerpt}
+        </p>
+      )}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <span className="font-inter text-sm font-semibold text-[#1A1A1A]">
+          {article.author_name}
+        </span>
+        <span className="text-[#CCCCCC]">·</span>
+        <span className="font-inter text-sm text-[#666666]">
+          {formatDate(article.publish_date)}
+        </span>
+        {variant === 'home' && (
+          <Link
+            href={`/articles/${article.slug}`}
+            className="ml-2 inline-block px-5 py-2 bg-[#5B9BD5] text-white font-inter text-sm font-medium hover:bg-[#4a89c3] transition-colors"
+          >
+            Read More
+          </Link>
+        )}
+      </div>
+    </div>
+  )
+
+  const photo = (
+    <div className="relative w-full aspect-square bg-[#2D2D2D]">
       {article.thumbnail ? (
         <Image
           src={article.thumbnail}
@@ -41,42 +78,28 @@ export default function HeroSection({ article }: HeroSectionProps) {
           fill
           className="object-cover object-top"
           priority
-          sizes="100vw"
+          sizes="(max-width: 768px) 100vw, 50vw"
         />
       ) : (
-        <div className="absolute inset-0" style={{ backgroundColor: '#2D2D2D' }} />
+        <div className="absolute inset-0 bg-[#2D2D2D]" />
       )}
+    </div>
+  )
 
-      {/* Dark overlay gradient */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10" />
-
-      {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 w-full">
-        <h1 className="font-barlow text-5xl sm:text-6xl lg:text-7xl font-extrabold italic text-white leading-tight max-w-4xl mb-4">
-          {article.title}
-        </h1>
-        {article.excerpt && (
-          <p className="font-inter text-base sm:text-lg text-gray-300 max-w-2xl mb-6 line-clamp-3">
-            {article.excerpt}
-          </p>
+  return (
+    <section className="border-b border-[#E5E5E5]">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 md:items-stretch">
+        {imageLeft ? (
+          <>
+            <div className="md:border-r border-[#E5E5E5]">{photo}</div>
+            {text}
+          </>
+        ) : (
+          <>
+            {text}
+            <div className="md:border-l border-[#E5E5E5]">{photo}</div>
+          </>
         )}
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center gap-2">
-            <span className="font-inter text-sm font-semibold text-[#5B9BD5]">
-              {article.author_name}
-            </span>
-            <span className="text-gray-500">·</span>
-            <span className="font-inter text-sm text-gray-400">
-              {formatDate(article.publish_date)}
-            </span>
-          </div>
-          <Link
-            href={`/articles/${article.slug}`}
-            className="inline-block px-6 py-2.5 bg-[#5B9BD5] text-white font-inter text-sm font-medium rounded hover:bg-[#4a89c3] transition-colors"
-          >
-            Read More →
-          </Link>
-        </div>
       </div>
     </section>
   )

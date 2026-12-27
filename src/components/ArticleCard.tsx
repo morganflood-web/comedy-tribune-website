@@ -50,6 +50,41 @@ export function ArticleCardLarge({ article }: ArticleCardLargeProps) {
   )
 }
 
+interface ArticleCardGridProps {
+  article: Article
+}
+
+export function ArticleCardGrid({ article }: ArticleCardGridProps) {
+  return (
+    <Link href={`/articles/${article.slug}`} className="group block">
+      <div className="relative w-full aspect-square overflow-hidden mb-3">
+        {article.thumbnail ? (
+          <Image
+            src={article.thumbnail}
+            alt={article.title}
+            fill
+            className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-[#2D2D2D] to-[#5B9BD5]" />
+        )}
+      </div>
+      <p className="font-inter text-[11px] font-medium tracking-[0.18em] uppercase text-[#5B9BD5] mb-1">
+        {article.author_name}
+      </p>
+      <h3 className="font-barlow text-xl font-extrabold italic text-[#1A1A1A] group-hover:text-[#5B9BD5] transition-colors leading-tight mb-2">
+        {article.title}
+      </h3>
+      {article.excerpt && (
+        <p className="font-inter text-sm text-[#666666] line-clamp-2">
+          {article.excerpt}
+        </p>
+      )}
+    </Link>
+  )
+}
+
 interface ArticleListItemProps {
   article: Article
 }

@@ -10,6 +10,12 @@ export async function createArticle(formData: FormData) {
   const author_name = formData.get('author_name') as string
   const author_bio = formData.get('author_bio') as string
   const author_headshot = formData.get('author_headshot') as string
+  const author_url = ((formData.get('author_url') as string) || '').trim()
+  const author_facebook = ((formData.get('author_facebook') as string) || '').trim()
+  const author_instagram = ((formData.get('author_instagram') as string) || '').trim()
+  const author_tiktok = ((formData.get('author_tiktok') as string) || '').trim()
+  const author_x = ((formData.get('author_x') as string) || '').trim()
+  const author_youtube = ((formData.get('author_youtube') as string) || '').trim()
   const category = formData.get('category') as string
   const thumbnail = formData.get('thumbnail') as string
   const excerpt = formData.get('excerpt') as string
@@ -18,8 +24,17 @@ export async function createArticle(formData: FormData) {
   const featured = formData.get('featured') === 'on'
 
   await sql`
-    INSERT INTO articles (title, slug, author_name, author_bio, author_headshot, category, thumbnail, excerpt, body, published, featured)
-    VALUES (${title}, ${slug}, ${author_name}, ${author_bio || null}, ${author_headshot || null}, ${category}, ${thumbnail || null}, ${excerpt || null}, ${body || null}, ${published}, ${featured})
+    INSERT INTO articles (
+      title, slug, author_name, author_bio, author_headshot,
+      author_url, author_facebook, author_instagram, author_tiktok, author_x, author_youtube,
+      category, thumbnail, excerpt, body, published, featured
+    )
+    VALUES (
+      ${title}, ${slug}, ${author_name}, ${author_bio || null}, ${author_headshot || null},
+      ${author_url || null}, ${author_facebook || null}, ${author_instagram || null},
+      ${author_tiktok || null}, ${author_x || null}, ${author_youtube || null},
+      ${category}, ${thumbnail || null}, ${excerpt || null}, ${body || null}, ${published}, ${featured}
+    )
   `
 
   revalidatePath('/')
@@ -34,6 +49,12 @@ export async function updateArticle(formData: FormData) {
   const author_name = formData.get('author_name') as string
   const author_bio = formData.get('author_bio') as string
   const author_headshot = formData.get('author_headshot') as string
+  const author_url = ((formData.get('author_url') as string) || '').trim()
+  const author_facebook = ((formData.get('author_facebook') as string) || '').trim()
+  const author_instagram = ((formData.get('author_instagram') as string) || '').trim()
+  const author_tiktok = ((formData.get('author_tiktok') as string) || '').trim()
+  const author_x = ((formData.get('author_x') as string) || '').trim()
+  const author_youtube = ((formData.get('author_youtube') as string) || '').trim()
   const category = formData.get('category') as string
   const thumbnail = formData.get('thumbnail') as string
   const excerpt = formData.get('excerpt') as string
@@ -46,6 +67,9 @@ export async function updateArticle(formData: FormData) {
     UPDATE articles
     SET title = ${title}, slug = ${slug}, author_name = ${author_name},
         author_bio = ${author_bio || null}, author_headshot = ${author_headshot || null},
+        author_url = ${author_url || null}, author_facebook = ${author_facebook || null},
+        author_instagram = ${author_instagram || null}, author_tiktok = ${author_tiktok || null},
+        author_x = ${author_x || null}, author_youtube = ${author_youtube || null},
         category = ${category}, thumbnail = ${thumbnail || null},
         excerpt = ${excerpt || null}, body = ${body || null},
         published = ${published}, featured = ${featured},

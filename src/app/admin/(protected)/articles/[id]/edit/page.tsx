@@ -100,6 +100,35 @@ export default async function EditArticlePage({ params }: EditArticlePageProps) 
             />
           </div>
 
+          <div>
+            <p className="font-inter text-xs font-semibold uppercase tracking-wider text-[#666666] mb-2">
+              Author links
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {([
+                ['author_url', 'Website', article.author_url],
+                ['author_facebook', 'Facebook', article.author_facebook],
+                ['author_instagram', 'Instagram', article.author_instagram],
+                ['author_tiktok', 'TikTok', article.author_tiktok],
+                ['author_x', 'X', article.author_x],
+                ['author_youtube', 'YouTube', article.author_youtube],
+              ] as const).map(([name, label, value]) => (
+                <div key={name}>
+                  <label className="block font-inter text-xs font-semibold uppercase tracking-wider text-[#666666] mb-1.5">
+                    {label}
+                  </label>
+                  <input
+                    name={name}
+                    type="url"
+                    defaultValue={value ?? ''}
+                    className="w-full px-3 py-2 border border-[#E5E5E5] rounded font-inter text-sm focus:outline-none focus:ring-2 focus:ring-[#5B9BD5]"
+                    placeholder="https://..."
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Category + Thumbnail */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
